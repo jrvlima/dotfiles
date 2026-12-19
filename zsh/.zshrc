@@ -4,8 +4,10 @@
 
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
-plugins=(git z fzf vi-mode zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git fzf vi-mode zsh-autosuggestions zsh-syntax-highlighting)
 command -v asdf >/dev/null 2>&1 && plugins+=(asdf)
+# zoxide (initialised below) defines its own `z`; loading both splits the jump history.
+command -v zoxide >/dev/null 2>&1 || plugins+=(z)
 source "$ZSH/oh-my-zsh.sh"
 
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
