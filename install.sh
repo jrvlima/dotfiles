@@ -30,6 +30,8 @@ clone https://github.com/zsh-users/zsh-syntax-highlighting.git "$custom/zsh-synt
 
 clone https://github.com/tmux-plugins/tpm.git "$HOME/.tmux/plugins/tpm"
 clone https://github.com/catppuccin/tmux.git "$HOME/.config/tmux/plugins/catppuccin/tmux"
+# A tmux server older than .tmux.conf does not know the plugin folder.
+tmux start-server \; set-environment -g TMUX_PLUGIN_MANAGER_PATH "$HOME/.tmux/plugins/"
 "$HOME/.tmux/plugins/tpm/bin/install_plugins" >/dev/null
 
 clone https://github.com/VundleVim/Vundle.vim.git "$HOME/.vim/bundle/Vundle.vim"
